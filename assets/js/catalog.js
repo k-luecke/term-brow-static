@@ -103,7 +103,7 @@ window.TERMBROW_CATALOG = [
     "url": "/projects/paxiom.html",
     "title": "Paxiom Receipts (paxiom.receipt.v0)",
     "kind": "system",
-    "meta": "v0.2.0 Open MIT",
+    "meta": "v0.5.0 Open MIT",
     "keywords": [
       "cryptography",
       "ed25519",

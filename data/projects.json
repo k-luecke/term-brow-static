@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15",
+  "updated": "2026-12-06",
   "note": "Hand-curated presentation metadata. GitHub and Driftbound Labs Papers remain the source of record.",
   "projects": [
     {
@@ -9,7 +9,7 @@
       "repo": "k-luecke/paxiom-static",
       "page": "/projects/paxiom.html",
       "status": [
-        "OPEN MIT \u00b7 v0.2.0",
+        "OPEN MIT \u00b7 v0.5.0",
         "NPM \u00b7 PYPI \u00b7 MCP"
       ]
     },
