@@ -50,7 +50,29 @@
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const safeLocalHref = (u) => (
+    typeof u === 'string' && /^\/(?![\/\\])[^\s\x00-\x1f]*$/.test(u) ? u : '/index.html'
+  );
+
+  const readStoredList = (reader, key) => {
+    const raw = reader(key, []);
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter((item) => item && typeof item === 'object')
+      .map((item) => ({
+        url: safeLocalHref(item.url),
+        title: typeof item.title === 'string' ? item.title : 'TermBrow',
+        ts: Number.isFinite(item.ts) && item.ts >= 0 && item.ts <= 8640000000000000 ? item.ts : 0
+      }));
+  };
+
+  const readStoredObject = (key, def) => {
+    const raw = readJson(key, def);
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : { ...def };
+  };
 
   // Normalize current canonical path (e.g. /notes/foo.html or /index.html)
   const normPath = (p) => {
@@ -64,10 +86,11 @@
     .replace(/\s+—\s+Kyle Luecke.*$/i, '')
     .trim();
 
-  // 1. Theme setup (default dark like TermBrow's textual-dark, respecting saved choice)
+  // 1. Theme setup (default light, respecting saved choice)
   const applyTheme = (t) => {
-    root.dataset.theme = t;
-    try { localStorage.setItem(THEME_KEY, t); } catch {}
+    const clean = t === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = clean;
+    try { localStorage.setItem(THEME_KEY, clean); } catch {}
   };
   const savedTheme = (() => {
     try { return localStorage.getItem(THEME_KEY); } catch { return null; }
@@ -81,22 +104,28 @@
 
   // 2. Record visit & update keyword decay (mirrors termbrow/store.py: _DECAY=0.98, _VISIT_WEIGHT=1.0)
   const recordVisitAndKeywords = () => {
-    const history = readJson(HIST_KEY, []);
+    const history = readStoredList(readJson, HIST_KEY);
     if (!history.length || history[history.length - 1].url !== currentPath) {
-      history.push({ url: currentPath, title: currentTitle, ts: Date.now() });
+      history.push({ url: safeLocalHref(currentPath), title: currentTitle, ts: Date.now() });
       writeJson(HIST_KEY, history.slice(-200));
     }
 
-    const item = CATALOG.find((c) => c.url === currentPath);
-    const pageKeywords = item ? item.keywords : [];
+    const item = Array.isArray(CATALOG) ? CATALOG.find((c) => c.url === currentPath) : null;
+    const pageKeywords = item && Array.isArray(item.keywords) ? item.keywords : [];
     if (pageKeywords.length) {
-      const weights = readJson(KW_KEY, {});
+      const weights = readStoredObject(KW_KEY, {});
       for (const k of Object.keys(weights)) {
-        weights[k] = Math.round(weights[k] * 0.98 * 10000) / 10000;
+        const cur = Number(weights[k]);
+        if (!Number.isFinite(cur)) {
+          delete weights[k];
+          continue;
+        }
+        weights[k] = Math.round(cur * 0.98 * 10000) / 10000;
         if (weights[k] < 0.05) delete weights[k];
       }
       for (const k of pageKeywords) {
-        weights[k] = Math.round(((weights[k] || 0) + 1.0) * 10000) / 10000;
+        const cur = Number.isFinite(Number(weights[k])) ? Number(weights[k]) : 0;
+        weights[k] = Math.round((cur + 1.0) * 10000) / 10000;
       }
       writeJson(KW_KEY, weights);
     }
@@ -107,12 +136,13 @@
   const tabsEl = document.getElementById('tb-tabs');
   const syncTabs = () => {
     if (!tabsEl) return;
-    let tabs = readSession(TABS_KEY, []);
+    let tabs = readStoredList(readSession, TABS_KEY);
     if (!tabs.some((t) => t.url === '/index.html')) {
       tabs.unshift({ url: '/index.html', title: 'Home' });
     }
-    if (!tabs.some((t) => t.url === currentPath)) {
-      tabs.push({ url: currentPath, title: currentTitle.slice(0, 24) });
+    const safeCurrent = safeLocalHref(currentPath);
+    if (!tabs.some((t) => t.url === safeCurrent)) {
+      tabs.push({ url: safeCurrent, title: currentTitle.slice(0, 24) });
       if (tabs.length > 7) {
         tabs = [tabs[0], ...tabs.slice(tabs.length - 6)];
       }
@@ -120,22 +150,23 @@
     writeSession(TABS_KEY, tabs);
 
     tabsEl.innerHTML = tabs.map((t) => {
-      const active = t.url === currentPath ? ' active' : '';
-      const closeBtn = tabs.length > 1 && t.url !== '/index.html'
-        ? `<button type="button" class="tb-tab-close" data-close-url="${esc(t.url)}" aria-label="Close tab">×</button>`
+      const href = safeLocalHref(t.url);
+      const active = href === safeCurrent ? ' active' : '';
+      const closeBtn = tabs.length > 1 && href !== '/index.html'
+        ? `<button type="button" class="tb-tab-close" data-close-url="${esc(href)}" aria-label="Close tab">×</button>`
         : '';
-      return `<span class="tb-tab${active}"><a class="tb-tab-label" href="${esc(t.url)}" style="color:inherit;text-decoration:none;">${esc(t.title)}</a>${closeBtn}</span>`;
+      return `<span class="tb-tab${active}"><a class="tb-tab-label" href="${esc(href)}" style="color:inherit;text-decoration:none;">${esc(t.title)}</a>${closeBtn}</span>`;
     }).join('') + `<a class="tb-tab" href="/notes.html" title="Open Technical Notes">+ Notes</a>`;
 
     tabsEl.querySelectorAll('[data-close-url]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const target = btn.getAttribute('data-close-url');
-        const nextTabs = readSession(TABS_KEY, []).filter((t) => t.url !== target);
+        const target = safeLocalHref(btn.getAttribute('data-close-url'));
+        const nextTabs = readStoredList(readSession, TABS_KEY).filter((t) => t.url !== target);
         writeSession(TABS_KEY, nextTabs);
-        if (target === currentPath) {
-          const fallback = nextTabs[nextTabs.length - 1]?.url || '/index.html';
+        if (target === safeCurrent) {
+          const fallback = safeLocalHref(nextTabs[nextTabs.length - 1]?.url);
           window.location.href = fallback;
         } else {
           syncTabs();
@@ -147,7 +178,7 @@
 
   // 4. Library Save button (:save / ^S)
   const saveBtn = document.getElementById('tb-save');
-  const isSaved = (url) => readJson(LIB_KEY, []).some((i) => i.url === url);
+  const isSaved = (url) => readStoredList(readJson, LIB_KEY).some((i) => i.url === url);
   const updateSaveBtn = () => {
     if (!saveBtn) return;
     const saved = isSaved(currentPath);
@@ -155,14 +186,15 @@
     saveBtn.classList.toggle('saved', saved);
   };
   const toggleSave = () => {
-    const lib = readJson(LIB_KEY, []);
-    const idx = lib.findIndex((i) => i.url === currentPath);
+    const lib = readStoredList(readJson, LIB_KEY);
+    const safeCurrent = safeLocalHref(currentPath);
+    const idx = lib.findIndex((i) => i.url === safeCurrent);
     if (idx >= 0) {
       lib.splice(idx, 1);
       writeJson(LIB_KEY, lib);
       setStatus(`Removed "${currentTitle}" from local library.`);
     } else {
-      lib.unshift({ url: currentPath, title: currentTitle, ts: Date.now() });
+      lib.unshift({ url: safeCurrent, title: currentTitle, ts: Date.now() });
       writeJson(LIB_KEY, lib);
       setStatus(`Saved "${currentTitle}" to local library (:library to view).`);
     }
@@ -172,7 +204,11 @@
   if (saveBtn) saveBtn.addEventListener('click', toggleSave);
 
   // 5. "For You / Explore" Feed Curation (mirrors termbrow/curate.py _interleave & explore_ratio)
-  const prefs = readJson(PREF_KEY, { exploreIdx: 1, hideFeed: false });
+  const rawPrefs = readStoredObject(PREF_KEY, { exploreIdx: 1, hideFeed: false });
+  const prefs = {
+    exploreIdx: Number.isInteger(rawPrefs.exploreIdx) && rawPrefs.exploreIdx >= 0 ? rawPrefs.exploreIdx : 1,
+    hideFeed: Boolean(rawPrefs.hideFeed)
+  };
   const feedWrap = document.getElementById('tb-feed-wrap');
   const feedStrip = document.getElementById('tb-feed');
   const exploreBtn = document.getElementById('tb-explore-btn');
@@ -201,12 +237,13 @@
     }
     if (prefs.hideFeed) return;
 
-    const weights = readJson(KW_KEY, {});
-    const readSet = new Set(readJson(HIST_KEY, []).slice(-6).map((h) => h.url));
+    const weights = readStoredObject(KW_KEY, {});
+    const readSet = new Set(readStoredList(readJson, HIST_KEY).slice(-6).map((h) => h.url));
     readSet.add(currentPath);
 
     const topKw = Object.entries(weights)
-      .sort((a, b) => b[1] - a[1])
+      .filter(([, v]) => Number.isFinite(Number(v)))
+      .sort((a, b) => Number(b[1]) - Number(a[1]))
       .slice(0, 5)
       .map(([k]) => k);
 
@@ -245,7 +282,7 @@
     feedStrip.innerHTML = items.map((it) => {
       const isDisc = it.feedKind === 'discover';
       const prefix = isDisc ? '◇ ' : '';
-      return `<a class="feed-item${isDisc ? ' discover' : ''}" href="${esc(it.url)}">` +
+      return `<a class="feed-item${isDisc ? ' discover' : ''}" href="${esc(safeLocalHref(it.url))}">` +
         `<span class="feed-item-title">${prefix}${esc(it.title)}</span>` +
         `<span class="feed-item-meta"><span>${esc(it.kind)}</span><span>${esc(it.meta || '')}</span></span>` +
         `</a>`;
@@ -321,26 +358,36 @@
       return;
     }
     if (cmd === ':library') {
-      const lib = readJson(LIB_KEY, []);
+      const lib = readStoredList(readJson, LIB_KEY);
       const html = lib.length
-        ? `<ul>${lib.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> <span style="color:var(--faint)">(${esc(i.url)})</span></li>`).join('')}</ul>`
+        ? `<ul>${lib.map((i) => {
+            const href = safeLocalHref(i.url);
+            return `<li><a href="${esc(href)}">${esc(i.title)}</a> <span style="color:var(--faint)">(${esc(href)})</span></li>`;
+          }).join('')}</ul>`
         : `<p>Your local library is empty. Click <code>☆ Save</code> (or type <code>:save</code>) on any technical note or case study.</p>`;
       showInspector('~/.termbrow/library.json (Browser Local Storage)', html);
       setStatus(`Showing ${lib.length} saved item(s).`);
       return;
     }
     if (cmd === ':history') {
-      const hist = readJson(HIST_KEY, []).slice().reverse();
+      const hist = readStoredList(readJson, HIST_KEY).slice().reverse();
+      const formatTs = (ts) => (
+        Number.isFinite(ts) && ts > 0 && ts <= 8640000000000000
+          ? `${new Date(ts).toISOString().slice(0, 16).replace('T', ' ')}Z`
+          : 'unknown'
+      );
       const html = hist.length
-        ? `<ul>${hist.slice(0, 25).map((h) => `<li><a href="${esc(h.url)}">${esc(h.title)}</a> <span style="color:var(--faint)">· ${new Date(h.ts).toISOString().slice(0, 16).replace('T', ' ')}Z</span></li>`).join('')}</ul>`
+        ? `<ul>${hist.slice(0, 25).map((h) => `<li><a href="${esc(safeLocalHref(h.url))}">${esc(h.title)}</a> <span style="color:var(--faint)">· ${esc(formatTs(h.ts))}</span></li>`).join('')}</ul>`
         : `<p>No local reading history recorded yet.</p>`;
       showInspector('~/.termbrow/history.json (Recent Visits)', html);
       setStatus(`Showing ${hist.length} local history entry(s).`);
       return;
     }
     if (cmd === ':keywords') {
-      const weights = readJson(KW_KEY, {});
-      const pairs = Object.entries(weights).sort((a, b) => b[1] - a[1]);
+      const weights = readStoredObject(KW_KEY, {});
+      const pairs = Object.entries(weights)
+        .filter(([, v]) => Number.isFinite(Number(v)))
+        .sort((a, b) => Number(b[1]) - Number(a[1]));
       const html = pairs.length
         ? `<p>TermBrow shapes the <em>For You</em> strip using inspectable local topic weights (<code>w ← 0.98·w</code> per visit, <code>+1.0</code> for active article topics; zero remote tracking):</p>` +
           `<pre><code>${esc(JSON.stringify(Object.fromEntries(pairs), null, 2))}</code></pre>`
@@ -374,15 +421,15 @@
       return;
     }
 
-    // Direct internal path navigation
-    if (q.startsWith('/') && (q.endsWith('.html') || q.endsWith('.xml'))) {
+    // Direct internal path navigation (strict same-origin path whitelist; blocks // and /\ protocol-relative URLs)
+    if (/^\/(?![\/\\])[A-Za-z0-9._\/-]+\.(?:html|xml)$/.test(q)) {
       window.location.href = q;
       return;
     }
 
     // Full-text keyword search across CATALOG
     const terms = cmd.split(/\s+/).filter(Boolean);
-    const hits = CATALOG.map((item) => {
+    const hits = (Array.isArray(CATALOG) ? CATALOG : []).map((item) => {
       const hay = `${item.title} ${item.summary || ''} ${(item.keywords || []).join(' ')} ${item.kind}`.toLowerCase();
       let score = 0;
       for (const t of terms) {
@@ -393,7 +440,7 @@
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
 
     const body = hits.length
-      ? `<ul>${hits.map((h) => `<li><strong>[${esc(h.kind)}]</strong> <a href="${esc(h.url)}">${esc(h.title)}</a> — <span style="color:var(--muted)">${esc(h.summary || '')}</span></li>`).join('')}</ul>`
+      ? `<ul>${hits.map((h) => `<li><strong>[${esc(h.kind)}]</strong> <a href="${esc(safeLocalHref(h.url))}">${esc(h.title)}</a> — <span style="color:var(--muted)">${esc(h.summary || '')}</span></li>`).join('')}</ul>`
       : `<p>No local notes or case studies matched <code>${esc(q)}</code>. Try terms like <code>ed25519</code>, <code>schumann</code>, <code>ring 0</code>, <code>kaplan-meier</code>, <code>811</code>, or <code>tls</code>.</p>`;
     showInspector(`Search results for "${q}" (${hits.length})`, body);
     setStatus(`Found ${hits.length} match(es) for "${q}".`);
