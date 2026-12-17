@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Time Integrity — Kyle Luecke · TermBrow</title>
+<meta name="description" content="Preregistered six-hour LIGO O3 experiment measuring Schumann-band canonical coherence and exterior clock-integrity bounds.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Time Integrity — Kyle Luecke · TermBrow">
+<meta property="og:description" content="Preregistered six-hour LIGO O3 experiment measuring Schumann-band canonical coherence and exterior clock-integrity bounds.">
+<meta property="og:url" content="https://termbrow.org/projects/time-integrity.html">
+<link rel="canonical" href="https://termbrow.org/projects/time-integrity.html">
+<link rel="alternate" type="application/atom+xml" title="Kyle Luecke — Technical Notes" href="https://termbrow.org/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/catalog.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a class="tb-brand" href="/index.html">Kyle Luecke</a>
+    <nav class="tb-topnav" aria-label="Primary">
+      <a href="/notes.html">Notes</a>
+      <a class="active" href="/work.html">Projects</a>
+      <a href="/method.html">Method</a>
+      <a href="/about.html">About</a>
+      <a href="/cv.html">CV</a>
+      <button class="plain-btn theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Switch paper / dark theme">dark/light</button>
+    </nav>
+  </div>
+</header>
+
+<div class="search-row">
+  <form id="tb-addr-form" class="tb-search-form" role="search">
+    <input id="addrbar" type="text" spellcheck="false" autocomplete="off"
+      aria-label="Filter notes and projects or run a TermBrow command"
+      placeholder="Filter notes &amp; projects (press /) or type :keywords :library :install :help">
+  </form>
+</div>
+
+<section id="tb-inspector" class="tb-inspector" hidden aria-live="polite"></section>
+
+<div class="tb-reader">
+  <main id="main" class="tb-article">
+<!--TB_NOTE_CALLOUT_START--><div class="callout"><p style="margin:0;"><strong>Companion Technical Note:</strong> <a href="/notes/subspace-coherence-and-source-phase-wander.html">Two-Axis Canonical Coherence and the Source-Phase Stationarity Gap Across a 3,002 km Magnetometer Baseline →</a> <span class="mono" style="font-size:12px;color:var(--muted);">(12 min read · GWOSC O3 · CRLB)</span></p></div><!--TB_NOTE_CALLOUT_END-->
+<section class="case-hero">
+  <p class="eyebrow">research / time integrity · v2.0.0</p>
+  <h1>Can a shared planetary field provide an exterior clock-integrity observable?</h1>
+  <p class="lede">A preregistered six-hour LIGO O3 study across the 3,002 km Hanford–Livingston vault magnetometer baseline, paired with companion WWLLN lightning-transient follow-up tests.</p>
+  <div class="status-row"><span class="status verified">v2.0.0 PREPRINT</span><span class="status verified">P1 &amp; P2 SUPPORTED</span><span class="status failed">D2b NOT SUPPORTED</span></div>
+</section>
+<section class="case-grid">
+  <h2>Question</h2><p>Two-way packet exchange cannot separate asymmetric path delay from clock offset using timestamps alone. The study asks whether the globally shared Schumann resonance magnetic wavefield (6–25 Hz) supplies an independent physical audit observable.</p>
+  <h2>Method</h2><p>Four subterranean LIGO vault magnetometer channels over 21,600 seconds (GPS 1264298000–1264319600, 128 Hz decimated, twelve 30-minute windows). Two-axis canonical coherence recovers wavefield coupling without compass or gain calibration, evaluated against off-band and phase-randomized surrogate nulls fixed before scoring.</p>
+  <h2>Supported gates</h2><p><strong>P1</strong> passes strongly: fundamental canonical coherence reaches γ²<sub>can</sub>(f₁) = 0.3291 (z = 24.54 above the empirical off-band null μ₀ = 0.0399 ± 0.0118). <strong>P2</strong> confirms a 49.9× null-corrected vault SNR gain over an unshielded GW170814 pilot. <strong>D1</strong> establishes a six-hour Carter Cramér–Rao timing floor of σ<sub>τ</sub> = 76.6 µs (45.7 µs raw).</p>
+  <h2>Failure retained</h2><p><strong>D2b is not supported.</strong> Eleven of twelve 30-minute windows are individually significant and median lag (−3.85 ms) lies within the light-time bound, but inter-window scatter (MADN = 4.953 ms) misses the frozen 0.796 ms stationarity threshold by 6.2× due to diurnal thunderstorm-source migration. Companion WWLLN transient-selection tests in <a href="geo.html">Geo</a> also remained negative.</p>
+  <h2>Provenance &amp; credits</h2><p>Frozen preregistrations, SHA-256 manifests, scored JSON outputs, and reproduction scripts live in-tree. Acknowledges GWOSC (LIGO/Virgo/KAGRA) for public O3 magnetometry and Professor Robert H. Holzworth / WWLLN (<code>http://wwlln.net</code>) for global lightning stroke data.</p>
+  <h2>Limits</h2><p>Reported strictly as an exterior clock-integrity audit bound — not a positioning system, timing service, or GNSS replacement.</p>
+</section>
+<div class="case-links">
+  <a href="https://driftboundlabs.com/papers/Schumann_Clock_Integrity_v2.pdf">v2.0 preprint PDF ↗</a>
+  <a href="https://github.com/k-luecke/time-integrity">source ↗</a>
+  <a href="https://github.com/k-luecke/time-integrity/releases/tag/v2.0.0">release v2.0.0 ↗</a>
+  <a href="https://github.com/k-luecke/time-integrity/blob/main/PROVENANCE.md">provenance ↗</a>
+  <a href="https://github.com/k-luecke/time-integrity/blob/main/REPRODUCE.md">reproduce ↗</a>
+  <a href="geo.html">companion Geo notebook →</a>
+</div>
+  </main>
+</div>
+
+<aside id="tb-feed-wrap" class="tb-feed-wrap" aria-label="Further reading">
+  <div class="tb-feed-head">
+    <span>Further reading (local TermBrow topic weights)</span>
+    <div>
+      <button id="tb-explore-btn" class="tb-pill-btn" type="button">Balanced (40%)</button>
+      <button id="tb-feed-toggle" class="tb-pill-btn" type="button">Hide</button>
+    </div>
+  </div>
+  <div id="tb-feed" class="tb-feed-strip">
+    <a class="feed-item" href="/notes/canonical-json-and-trust-state-precedence.html"><span class="feed-item-title">Deterministic JSON Canonicalization and Fifteen-State Verification Precedence in paxiom.receipt.v0</span><span class="feed-item-meta">11 min read</span></a>
+      <a class="feed-item" href="/notes/subspace-coherence-and-source-phase-wander.html"><span class="feed-item-title">Two-Axis Canonical Coherence and the Source-Phase Stationarity Gap Across a 3,002 km Magnetometer Baseline</span><span class="feed-item-meta">12 min read</span></a>
+      <a class="feed-item" href="/notes/sovereign-telemetry-and-kaplan-meier-energization.html"><span class="feed-item-title">Point-in-Time Sovereign Telemetry, Right-Censored Energization Survival, and Export-First 811 Triage</span><span class="feed-item-meta">10 min read</span></a>
+  </div>
+</aside>
+<footer class="tb-footer">
+  <div class="tb-footer-inner">
+    <div>
+      <a href="https://driftboundlabs.com">Driftbound Labs LLC</a> &middot;
+      <a href="https://paxiom.org">Paxiom</a> &middot;
+      <a href="https://github.com/k-luecke">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0008-0202-7852">ORCID</a>
+    </div>
+    <div class="tb-shortcuts">
+      <button type="button" data-cmd=":library">saved</button>
+      <button type="button" data-cmd=":keywords">topic weights</button>
+      <button type="button" data-cmd=":install">termbrow cli</button>
+      <button type="button" data-cmd=":help">:help</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

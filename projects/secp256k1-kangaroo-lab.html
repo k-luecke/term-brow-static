@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>secp256k1 Kangaroo Lab — Kyle Luecke · TermBrow</title>
+<meta name="description" content="OpenCL decoupled Pollard Kangaroo benchmark on solved Bitcoin Puzzles #40-#44 and 16 falsified ECDLP tournament cycles.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="secp256k1 Kangaroo Lab — Kyle Luecke · TermBrow">
+<meta property="og:description" content="OpenCL decoupled Pollard Kangaroo benchmark on solved Bitcoin Puzzles #40-#44 and 16 falsified ECDLP tournament cycles.">
+<meta property="og:url" content="https://termbrow.org/projects/secp256k1-kangaroo-lab.html">
+<link rel="canonical" href="https://termbrow.org/projects/secp256k1-kangaroo-lab.html">
+<link rel="alternate" type="application/atom+xml" title="Kyle Luecke — Technical Notes" href="https://termbrow.org/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/catalog.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a class="tb-brand" href="/index.html">Kyle Luecke</a>
+    <nav class="tb-topnav" aria-label="Primary">
+      <a href="/notes.html">Notes</a>
+      <a class="active" href="/work.html">Projects</a>
+      <a href="/method.html">Method</a>
+      <a href="/about.html">About</a>
+      <a href="/cv.html">CV</a>
+      <button class="plain-btn theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Switch paper / dark theme">dark/light</button>
+    </nav>
+  </div>
+</header>
+
+<div class="search-row">
+  <form id="tb-addr-form" class="tb-search-form" role="search">
+    <input id="addrbar" type="text" spellcheck="false" autocomplete="off"
+      aria-label="Filter notes and projects or run a TermBrow command"
+      placeholder="Filter notes &amp; projects (press /) or type :keywords :library :install :help">
+  </form>
+</div>
+
+<section id="tb-inspector" class="tb-inspector" hidden aria-live="polite"></section>
+
+<div class="tb-reader">
+  <main id="main" class="tb-article">
+<section class="case-hero">
+  <p class="eyebrow">research / elliptic-curve discrete log &amp; GPU benchmarking · v1.0.0</p>
+  <h1>secp256k1 Kangaroo Lab</h1>
+  <p class="lede">An OpenCL decoupled Pollard's Kangaroo baseline on solved bounded secp256k1 intervals (#40–#44) paired with an explicit ledger of 16 falsified sub-constant and endomorphism hypotheses.</p>
+  <div class="status-row"><span class="status verified">v1.0.0</span><span class="status verified">OPENCL BASELINE</span><span class="status failed">16 CYCLES FALSIFIED</span></div>
+</section>
+<section class="case-grid">
+  <h2>Question</h2><p>On bounded-interval <code>secp256k1</code> discrete logarithms, which implementation choices genuinely improve wall-clock group-ops/sec — and do alternative coordinate/endomorphism heuristics actually beat generic O(√N) Kangaroo search under fair accounting?</p>
+  <h2>Positive engineering</h2><p>Implements a decoupled OpenCL GPU Kangaroo solver benchmarked reproducibly across historically solved Bitcoin Puzzle intervals <code>#40</code>–<code>#44</code>, plus a standalone BIP34 coinbase/regtest transaction verifier.</p>
+  <h2>Negative ledger retained</h2><p>Sixteen candidate representation, GLV-endomorphism folding, and distinguished-point heuristics were tested in a modular tournament and <strong>falsified</strong> once walk-equivalence blowup or branching overhead was counted honestly.</p>
+  <h2>Limits</h2><p>Strictly an educational benchmarking and falsification archive on small, already-solved public test intervals; claims zero asymptotic or sub-exponential break against <code>secp256k1</code>.</p>
+</section>
+<div class="case-links">
+  <a href="https://github.com/k-luecke/secp256k1-kangaroo-lab">source &amp; negative ledger ↗</a>
+  <a href="https://github.com/k-luecke/secp256k1-kangaroo-lab/releases/tag/v1.0.0">release v1.0.0 ↗</a>
+</div>
+  </main>
+</div>
+
+<aside id="tb-feed-wrap" class="tb-feed-wrap" aria-label="Further reading">
+  <div class="tb-feed-head">
+    <span>Further reading (local TermBrow topic weights)</span>
+    <div>
+      <button id="tb-explore-btn" class="tb-pill-btn" type="button">Balanced (40%)</button>
+      <button id="tb-feed-toggle" class="tb-pill-btn" type="button">Hide</button>
+    </div>
+  </div>
+  <div id="tb-feed" class="tb-feed-strip">
+    <a class="feed-item" href="/notes/canonical-json-and-trust-state-precedence.html"><span class="feed-item-title">Deterministic JSON Canonicalization and Fifteen-State Verification Precedence in paxiom.receipt.v0</span><span class="feed-item-meta">11 min read</span></a>
+      <a class="feed-item" href="/notes/subspace-coherence-and-source-phase-wander.html"><span class="feed-item-title">Two-Axis Canonical Coherence and the Source-Phase Stationarity Gap Across a 3,002 km Magnetometer Baseline</span><span class="feed-item-meta">12 min read</span></a>
+      <a class="feed-item" href="/notes/sovereign-telemetry-and-kaplan-meier-energization.html"><span class="feed-item-title">Point-in-Time Sovereign Telemetry, Right-Censored Energization Survival, and Export-First 811 Triage</span><span class="feed-item-meta">10 min read</span></a>
+  </div>
+</aside>
+<footer class="tb-footer">
+  <div class="tb-footer-inner">
+    <div>
+      <a href="https://driftboundlabs.com">Driftbound Labs LLC</a> &middot;
+      <a href="https://paxiom.org">Paxiom</a> &middot;
+      <a href="https://github.com/k-luecke">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0008-0202-7852">ORCID</a>
+    </div>
+    <div class="tb-shortcuts">
+      <button type="button" data-cmd=":library">saved</button>
+      <button type="button" data-cmd=":keywords">topic weights</button>
+      <button type="button" data-cmd=":install">termbrow cli</button>
+      <button type="button" data-cmd=":help">:help</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

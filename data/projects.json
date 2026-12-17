@@ -1,0 +1,135 @@
+{
+  "updated": "2026-12-06",
+  "note": "Hand-curated presentation metadata. GitHub and Driftbound Labs Papers remain the source of record.",
+  "projects": [
+    {
+      "slug": "paxiom",
+      "title": "Paxiom Receipts",
+      "kind": "systems",
+      "repo": "k-luecke/paxiom-static",
+      "page": "/projects/paxiom.html",
+      "status": [
+        "OPEN MIT \u00b7 v0.5.0",
+        "NPM \u00b7 PYPI \u00b7 MCP"
+      ]
+    },
+    {
+      "slug": "time-integrity",
+      "title": "Time Integrity",
+      "kind": "research",
+      "repo": "k-luecke/time-integrity",
+      "page": "/projects/time-integrity.html",
+      "status": [
+        "v2.0.0 PREPRINT",
+        "P1 VERIFIED",
+        "D2b FAILED"
+      ]
+    },
+    {
+      "slug": "network-native-computation",
+      "title": "Network-Native Computation",
+      "kind": "research",
+      "repo": "k-luecke/network-native-computation",
+      "page": "/projects/network-native-computation.html",
+      "status": [
+        "v1.0.0 PREPRINT",
+        "8 EXPERIMENTS"
+      ]
+    },
+    {
+      "slug": "secp256k1-kangaroo-lab",
+      "title": "secp256k1 Kangaroo Lab",
+      "kind": "research",
+      "repo": "k-luecke/secp256k1-kangaroo-lab",
+      "page": "/projects/secp256k1-kangaroo-lab.html",
+      "status": [
+        "v1.0.0",
+        "GPU + NEGATIVE LEDGER"
+      ]
+    },
+    {
+      "slug": "rc4-causal-cones",
+      "title": "RC4 Causal Cones",
+      "kind": "research",
+      "repo": "k-luecke/rc4-causal-cones",
+      "page": "/projects/rc4-causal-cones.html",
+      "status": [
+        "v1.0.0",
+        "REPRODUCIBLE"
+      ]
+    },
+    {
+      "slug": "geo",
+      "title": "Geo",
+      "kind": "research",
+      "repo": "k-luecke/Geo",
+      "page": "/projects/geo.html",
+      "status": [
+        "RESEARCH NOTEBOOK"
+      ]
+    },
+    {
+      "slug": "fincen-boi",
+      "title": "FinCEN BOI",
+      "kind": "investigation",
+      "repo": "k-luecke/FinCEN-BOI",
+      "page": "/projects/fincen-boi.html",
+      "status": [
+        "ACTIVE",
+        "PROVENANCE-FIRST"
+      ]
+    },
+    {
+      "slug": "research-method",
+      "title": "research-method",
+      "kind": "method",
+      "repo": "k-luecke/research-method",
+      "page": "/projects/research-method.html",
+      "status": [
+        "EXECUTABLE PROTOCOL"
+      ]
+    },
+    {
+      "slug": "custos",
+      "title": "CUSTOS",
+      "kind": "systems",
+      "repo": "k-luecke/custos",
+      "page": "/projects/custos.html",
+      "status": [
+        "v0.1.0",
+        "AEAD + TDOA"
+      ]
+    },
+    {
+      "slug": "medals",
+      "title": "Selkov + Goldilocks RTL",
+      "kind": "systems",
+      "repo": "k-luecke/medals",
+      "page": "/projects/medals.html",
+      "status": [
+        "EXPERIMENTAL RTL"
+      ]
+    },
+    {
+      "slug": "switchboard",
+      "title": "Switchboard",
+      "kind": "systems",
+      "repo": "k-luecke/switchboard",
+      "page": "/projects/switchboard.html",
+      "status": [
+        "v1.0.0",
+        "SINGLE-FILE"
+      ]
+    },
+    {
+      "slug": "termbrow",
+      "title": "TermBrow",
+      "kind": "systems",
+      "repo": "k-luecke/TermBrow",
+      "page": "/projects/termbrow.html",
+      "status": [
+        "WORKING"
+      ]
+    }
+  ]
+}

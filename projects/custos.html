@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CUSTOS — Kyle Luecke · TermBrow</title>
+<meta name="description" content="Generic ESP32/SX1262 LoRa ChaCha20-Poly1305 sensor telemetry, 24-bit I2S Goertzel DSP, and local Python SQLite TDOA engine.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CUSTOS — Kyle Luecke · TermBrow">
+<meta property="og:description" content="Generic ESP32/SX1262 LoRa ChaCha20-Poly1305 sensor telemetry, 24-bit I2S Goertzel DSP, and local Python SQLite TDOA engine.">
+<meta property="og:url" content="https://termbrow.org/projects/custos.html">
+<link rel="canonical" href="https://termbrow.org/projects/custos.html">
+<link rel="alternate" type="application/atom+xml" title="Kyle Luecke — Technical Notes" href="https://termbrow.org/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/catalog.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a class="tb-brand" href="/index.html">Kyle Luecke</a>
+    <nav class="tb-topnav" aria-label="Primary">
+      <a href="/notes.html">Notes</a>
+      <a class="active" href="/work.html">Projects</a>
+      <a href="/method.html">Method</a>
+      <a href="/about.html">About</a>
+      <a href="/cv.html">CV</a>
+      <button class="plain-btn theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Switch paper / dark theme">dark/light</button>
+    </nav>
+  </div>
+</header>
+
+<div class="search-row">
+  <form id="tb-addr-form" class="tb-search-form" role="search">
+    <input id="addrbar" type="text" spellcheck="false" autocomplete="off"
+      aria-label="Filter notes and projects or run a TermBrow command"
+      placeholder="Filter notes &amp; projects (press /) or type :keywords :library :install :help">
+  </form>
+</div>
+
+<section id="tb-inspector" class="tb-inspector" hidden aria-live="polite"></section>
+
+<div class="tb-reader">
+  <main id="main" class="tb-article">
+<section class="case-hero">
+  <p class="eyebrow">systems / embedded RF, DSP &amp; provenance · v0.1.0</p>
+  <h1>CUSTOS</h1>
+  <p class="lede">Open-source ESP32/ESP32-S3 SX1262 LoRa authenticated telemetry firmware, 24-bit I2S narrowband Goertzel DSP monitor, and a zero-cloud Python 3 SQLite TDOA &amp; hash-chained incident vault.</p>
+  <div class="status-row"><span class="status verified">v0.1.0</span><span class="status verified">AEAD + TDOA VERIFIED</span></div>
+</section>
+<section class="case-grid">
+  <h2>Problem</h2><p>Low-power sub-GHz sensor meshes frequently trade away packet authenticity, replay resistance, or local auditability in favor of proprietary cloud gateways.</p>
+  <h2>Firmware &amp; DSP</h2><p>PlatformIO C++ firmware for ESP32 / SX1262 915 MHz LoRa nodes encrypts and authenticates 40-byte telemetry frames with RFC 7539 <code>ChaCha20-Poly1305</code> AEAD and monotonic replay counters, paired with a 24-bit <code>PCM1808</code> I2S acoustic/vibration monitor implementing sliding narrowband Goertzel tone detection.</p>
+  <h2>Vault &amp; TDOA solver</h2><p>A dependency-light Python 3 receiver logs verified frames into SQLite, performs asymmetric Huber-loss time-difference-of-arrival (TDOA) localization across multi-node timestamps, and links every event into a SHA-256 hash chain.</p>
+  <h2>Verification &amp; limits</h2><p>Includes an offline <code>pytest</code> suite covering RFC 7539 AEAD vectors, anti-replay rejection, TDOA geometry convergence, and hash-chain tamper detection. Published as generic reference firmware and local fusion code — hardware radio calibration, enclosure design, and site-specific RF link budgets remain user-supplied.</p>
+</section>
+<div class="case-links">
+  <a href="https://github.com/k-luecke/custos">source ↗</a>
+  <a href="https://github.com/k-luecke/custos/releases/tag/v0.1.0">release v0.1.0 ↗</a>
+</div>
+  </main>
+</div>
+
+<aside id="tb-feed-wrap" class="tb-feed-wrap" aria-label="Further reading">
+  <div class="tb-feed-head">
+    <span>Further reading (local TermBrow topic weights)</span>
+    <div>
+      <button id="tb-explore-btn" class="tb-pill-btn" type="button">Balanced (40%)</button>
+      <button id="tb-feed-toggle" class="tb-pill-btn" type="button">Hide</button>
+    </div>
+  </div>
+  <div id="tb-feed" class="tb-feed-strip">
+    <a class="feed-item" href="/notes/canonical-json-and-trust-state-precedence.html"><span class="feed-item-title">Deterministic JSON Canonicalization and Fifteen-State Verification Precedence in paxiom.receipt.v0</span><span class="feed-item-meta">11 min read</span></a>
+      <a class="feed-item" href="/notes/subspace-coherence-and-source-phase-wander.html"><span class="feed-item-title">Two-Axis Canonical Coherence and the Source-Phase Stationarity Gap Across a 3,002 km Magnetometer Baseline</span><span class="feed-item-meta">12 min read</span></a>
+      <a class="feed-item" href="/notes/sovereign-telemetry-and-kaplan-meier-energization.html"><span class="feed-item-title">Point-in-Time Sovereign Telemetry, Right-Censored Energization Survival, and Export-First 811 Triage</span><span class="feed-item-meta">10 min read</span></a>
+  </div>
+</aside>
+<footer class="tb-footer">
+  <div class="tb-footer-inner">
+    <div>
+      <a href="https://driftboundlabs.com">Driftbound Labs LLC</a> &middot;
+      <a href="https://paxiom.org">Paxiom</a> &middot;
+      <a href="https://github.com/k-luecke">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0008-0202-7852">ORCID</a>
+    </div>
+    <div class="tb-shortcuts">
+      <button type="button" data-cmd=":library">saved</button>
+      <button type="button" data-cmd=":keywords">topic weights</button>
+      <button type="button" data-cmd=":install">termbrow cli</button>
+      <button type="button" data-cmd=":help">:help</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
