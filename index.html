@@ -57,6 +57,15 @@
   </div>
 </header>
 
+<div class="tb-reader">
+  <main id="main" class="tb-article">
+
+<section class="hero" style="margin-bottom:22px;">
+  <h1>Technical notes &amp; failed gates.</h1>
+  <p style="font-size:17px;line-height:1.64;margin-bottom:12px;">I work as a technical program manager at Amazon by day and spend my evenings building verification tools, OS prototypes, and empirical measurement pipelines. Open standards (<a href="https://paxiom.org">Paxiom</a>) and research engagements operate through <a href="https://driftboundlabs.com">Driftbound Labs LLC</a>.</p>
+  <p style="font-size:15.8px;line-height:1.62;color:var(--muted);margin-bottom:0;">Named after <a href="https://github.com/k-luecke/TermBrow">TermBrow</a>, a terminal reading browser I wrote in Python. Filter notes below or run a local command like <code>:keywords</code> or <code>:explore</code>.</p>
+</section>
+
 <div class="search-row">
   <form id="tb-addr-form" class="tb-search-form" role="search">
     <input id="addrbar" type="text" spellcheck="false" autocomplete="off"
@@ -74,54 +83,45 @@
 
 <section id="tb-inspector" class="tb-inspector" hidden aria-live="polite"></section>
 
-<div class="tb-reader">
-  <main id="main" class="tb-article">
-
-<section class="hero">
-  <p style="font-size:17.2px;line-height:1.66;margin-bottom:14px;">I work as a technical program manager at Amazon during the day and spend my evenings building verification tools, operating-system prototypes, and empirical measurement pipelines. Open protocol standards (<a href="https://paxiom.org">Paxiom</a>) and research or diligence contracts operate through <a href="https://driftboundlabs.com">Driftbound Labs LLC</a>.</p>
-  <p style="font-size:16.2px;line-height:1.64;color:var(--muted);margin-bottom:0;">This site is my personal notebook — named after <a href="https://github.com/k-luecke/TermBrow">TermBrow</a>, an open-source terminal reading browser I wrote in Python. Most of what lives here is either a technical writeup on a specific design problem or an experiment log where failed gates stay on the page alongside what worked.</p>
-</section>
-
 <section>
   <div class="section-head">
     <h2>Technical Notes</h2>
     <a href="/feed.xml">Atom / RSS</a>
   </div>
   <ul class="post-list">
-    
     <li class="post-item">
       <span class="post-date">2026-11-17</span>
       <div>
-        <a class="post-title" href="/notes/non-repudiation-escrow-and-bogus-delivery-in-x402.html">Why Signed Receipts Do Not Prevent Bogus Delivery in x402: Non-Repudiation Boundaries, AuthCaptureEscrow, and Buyer Policy Firewalls</a>
-        <p class="post-desc">Stating the exact limit of paxiom.receipt.v0: why Ed25519 payload binding proves non-repudiation without recovering unconditionally settled EIP-3009 funds or solving semantic fabrication, four decidability regimes for paid APIs, and how two-step AuthCaptureEscrow pairs with a deterministic pre-sign buyer firewall.</p>
+        <a class="post-title" href="/notes/non-repudiation-escrow-and-bogus-delivery-in-x402.html">Why Signed Receipts Don&rsquo;t Stop Bogus Delivery in x402</a>
+        <p class="post-desc">Where Ed25519 payload binding ends, why settled EIP-3009 funds cannot be clawed back, and how two-step AuthCaptureEscrow pairs with a pre-sign buyer firewall.</p>
       </div>
     </li>
     <li class="post-item">
       <span class="post-date">2026-11-15</span>
       <div>
-        <a class="post-title" href="/notes/canonical-json-and-trust-state-precedence.html">Deterministic JSON Canonicalization and Fifteen-State Verification Precedence in paxiom.receipt.v0</a>
-        <p class="post-desc">Why HTTP 200 + EIP-3009 payment headers fail to bind response bytes, recursive UTF-16 key canonicalization hazards, strict base64 round-tripping, and why offline verifiers require ordered multi-state precedence rather than boolean validity.</p>
+        <a class="post-title" href="/notes/canonical-json-and-trust-state-precedence.html">Canonical JSON &amp; 15-State Receipt Verification</a>
+        <p class="post-desc">Why HTTP 200 plus a payment header never binds response bytes, recursive UTF-16 canonicalization traps, and ordered multi-state verification precedence.</p>
       </div>
     </li>
     <li class="post-item">
       <span class="post-date">2026-11-12</span>
       <div>
-        <a class="post-title" href="/notes/subspace-coherence-and-source-phase-wander.html">Two-Axis Canonical Coherence and the Source-Phase Stationarity Gap Across a 3,002 km Magnetometer Baseline</a>
-        <p class="post-desc">Deriving GL(2,C)-invariant whitened cross-spectral eigenvalues over horizontal vault magnetometers, translating null-subtracted coherence into a 76.6 µs Carter Cramér–Rao bound, and diagnosing why diurnal thunderstorm migration broke inter-window GCC-SCOT stationarity (Gate D2b).</p>
+        <a class="post-title" href="/notes/subspace-coherence-and-source-phase-wander.html">Schumann Coherence &amp; Phase Wander Across 3,002 km</a>
+        <p class="post-desc">Whitened cross-spectral eigenvalues on LIGO vault magnetometers (76.6 &micro;s Cram&eacute;r&ndash;Rao bound) and why diurnal thunderstorms broke our lag-stationarity gate.</p>
       </div>
     </li>
     <li class="post-item">
       <span class="post-date">2026-11-03</span>
       <div>
-        <a class="post-title" href="/notes/sovereign-telemetry-and-kaplan-meier-energization.html">Point-in-Time Sovereign Telemetry, Right-Censored Energization Survival, and Export-First 811 Triage</a>
-        <p class="post-desc">Eliminating lookahead and survivorship bias in hyperscale power/civil auditing (211-day median physical divergence lead, 112.0-week Kaplan–Meier energization median), paired with CSV export-first One-Call locate filtering and conjunctive contractor scoring.</p>
+        <a class="post-title" href="/notes/sovereign-telemetry-and-kaplan-meier-energization.html">Sovereign Infrastructure Telemetry &amp; Energization Survival</a>
+        <p class="post-desc">Removing lookahead and survivorship bias from hyperscale power audits (211-day divergence lead, 112-week Kaplan&ndash;Meier median) with export-first 811 triage.</p>
       </div>
     </li>
     <li class="post-item">
       <span class="post-date">2026-10-29</span>
       <div>
-        <a class="post-title" href="/notes/fixed-frame-terminal-reading-and-tls-escalation.html">Fixed-Frame Terminal Reading: TLS Handshake Escalation, Boilerplate Stripping, and Bounded Discovery in TermBrow</a>
-        <p class="post-desc">Why CDN passive JA3/JA4 TLS fingerprinting blocks standard Python HTTP clients, escalating cleanly from honest User-Agents to curl_cffi Chrome impersonation and Wayback snapshots, defusing tracker links, and interleaving 0.98-decay topic weights with 1-hop Wikipedia neighbors.</p>
+        <a class="post-title" href="/notes/fixed-frame-terminal-reading-and-tls-escalation.html">Fixed-Frame Terminal Reading &amp; TLS Escalation in TermBrow</a>
+        <p class="post-desc">Escalating cleanly past passive JA3/JA4 CDN blocks, defusing tracker links, and interleaving 0.98-decay local topic weights with 1-hop Wikipedia neighbors.</p>
       </div>
     </li>
   </ul>
@@ -133,9 +133,9 @@
     <a href="/work.html">All 12 project logs</a>
   </div>
   <ul class="dir-list">
-    <li><strong><a href="/projects/paxiom.html">Paxiom</a></strong> <span class="dir-meta">[Receipts v0.7.2 · Clearing v0.9.0 · Guard v0.9.1]</span> — Hardware-attested <code>AMD SEV-SNP</code> confidential inference clearing (<code>paxiom/monad-1</code>), 1 ms pre-execution tool confinement (<code>@paxiom/x402-guard</code>), and open MIT Ed25519 delivery receipts (<code>paxiom.receipt.v0</code>).</li>
-    <li><strong><a href="/projects/time-integrity.html">Schumann Time Integrity</a></strong> <span class="dir-meta">[LIGO O3 · Signal Metrology]</span> — Preregistered 3,002 km Hanford–Livingston vault magnetometer study (P1 canonical coherence z = 24.54; D2b lag stationarity negative).</li>
-    <li><strong><a href="/projects/termbrow.html">TermBrow CLI</a></strong> <span class="dir-meta">[Python · Textual]</span> — The terminal reading browser behind this site’s fixed reading measure and local <code>0.98</code>-decay topic weights (<code>pipx install git+https://github.com/k-luecke/TermBrow</code>).</li>
+    <li><strong><a href="/projects/paxiom.html">Paxiom</a></strong> <span class="dir-meta">[Receipts v0.7.2 · Clearing v0.9.0 · Guard v0.9.1]</span> — Hardware-attested AMD SEV-SNP inference clearing, 1 ms pre-execution tool confinement, and open MIT Ed25519 delivery receipts.</li>
+    <li><strong><a href="/projects/time-integrity.html">Schumann Time Integrity</a></strong> <span class="dir-meta">[LIGO O3 · Signal Metrology]</span> — Preregistered 3,002 km Hanford&ndash;Livingston vault magnetometer study (canonical coherence z = 24.54 pass; lag stationarity negative).</li>
+    <li><strong><a href="/projects/termbrow.html">TermBrow CLI</a></strong> <span class="dir-meta">[Python · Textual]</span> — The terminal reading browser behind this site&rsquo;s fixed reading measure and local 0.98-decay topic weights (<code>pipx install git+https://github.com/k-luecke/TermBrow</code>).</li>
   </ul>
 </section>
 

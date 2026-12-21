@@ -231,6 +231,11 @@ kbd {
   margin: 0 auto;
   padding: 12px 0 0;
 }
+.tb-article .search-row {
+  width: 100%;
+  padding: 0;
+  margin: 0 0 10px;
+}
 .tb-search-form { margin: 0; }
 #addrbar {
   width: 100%;
@@ -254,6 +259,10 @@ kbd {
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 14px;
+}
+.tb-article .tb-inspector {
+  width: 100%;
+  margin: 10px 0 22px;
 }
 .tb-inspector[hidden] { display: none; }
 .tb-inspector-head {
