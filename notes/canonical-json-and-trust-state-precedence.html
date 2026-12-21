@@ -11,9 +11,16 @@
 <meta property="og:title" content="JCS &amp; 15-State Receipt Precedence — TermBrow Technical Notes">
 <meta property="og:description" content="Why HTTP 200 + EIP-3009 payment headers fail to bind response bytes, recursive UTF-16 key canonicalization hazards, strict base64 round-tripping, and why offline verifiers require ordered multi-state precedence rather than boolean validity.">
 <meta property="og:url" content="https://termbrow.org/notes/canonical-json-and-trust-state-precedence.html">
+<meta property="og:site_name" content="Kyle Luecke (TermBrow)">
+<meta property="og:image" content="https://termbrow.org/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://termbrow.org/og-card.png">
 <link rel="canonical" href="https://termbrow.org/notes/canonical-json-and-trust-state-precedence.html">
 <link rel="alternate" type="application/atom+xml" title="Kyle Luecke — Technical Notes" href="https://termbrow.org/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script src="/assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
 <script defer src="../assets/js/catalog.js"></script>
@@ -24,7 +31,7 @@
 
 <header class="tb-header">
   <div class="tb-header-inner">
-    <a class="tb-brand" href="/index.html">Kyle Luecke</a>
+    <a class="tb-brand" href="/index.html"><svg class="tb-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="8" fill="#141817" stroke="#5f8f83" stroke-width="3.5"/><path d="M18 23L29 32L18 41" stroke="#82b5a7" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/><line x1="33" y1="41" x2="46" y2="41" stroke="#e9ede9" stroke-width="4.5" stroke-linecap="square"/></svg>Kyle Luecke</a>
     <nav class="tb-topnav" aria-label="Primary">
       <a class="active" href="/notes.html">Notes</a>
       <a href="/work.html">Projects</a>
@@ -42,6 +49,13 @@
       aria-label="Filter notes and projects or run a TermBrow command"
       placeholder="Filter notes &amp; projects (press /) or type :keywords :library :install :help">
   </form>
+  <div class="cmd-hints" aria-label="Quick TermBrow commands">
+    <button type="button" class="cmd-hint-btn" data-cmd=":keywords">:keywords</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":library">:library</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":explore">:explore</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":install">:install</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":help">:help</button>
+  </div>
 </div>
 
 <section id="tb-inspector" class="tb-inspector" hidden aria-live="polite"></section>

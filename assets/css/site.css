@@ -136,11 +136,47 @@ kbd {
 }
 
 .tb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 700;
   font-size: 16px;
   color: var(--ink-bright);
   text-decoration: none;
   letter-spacing: -0.01em;
+}
+.tb-brand-mark {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex: 0 0 auto;
+}
+.cmd-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-family: ui-monospace, "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.cmd-hint-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 7px;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.cmd-hint-btn:hover,
+.cmd-hint-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
 }
 .tb-brand span {
   font-weight: 400;
