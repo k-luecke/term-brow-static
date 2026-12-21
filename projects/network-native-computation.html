@@ -63,21 +63,22 @@
 <div class="tb-reader">
   <main id="main" class="tb-article">
 <section class="case-hero">
-  <p class="eyebrow">research / distributed systems &amp; protocol theory · v1.0.0</p>
+  <p class="eyebrow">research / distributed systems &amp; protocol theory · v1.1.0 · DOI 10.5281/zenodo.25503228</p>
   <h1>Network-Native Computation</h1>
   <p class="lede">When does moving state resolution into naming, content addressing, and Merkle witness protocols beat shipping raw state — and where is the exact information-theoretic floor?</p>
-  <div class="status-row"><span class="status verified">v1.0.0 PREPRINT</span><span class="status verified">8 EXPERIMENTS</span><span class="status failed">EXP08 ROUTING NEGATIVE</span></div>
+  <div class="status-row"><span class="status verified">v1.1.0 PREPRINT · ZENODO DOI</span><span class="status verified">8 EXPERIMENTS</span><span class="status failed">EXP08 ROUTING NEGATIVE</span></div>
 </section>
 <section class="case-grid">
   <h2>Question</h2><p>Protocol substrates (DNS aliases, Git packfiles, content-addressed DAGs, IPFS, AO logs) already perform structural computation during resolution. How do we measure that work honestly without hiding cost in pre-indexing or uncounted round trips?</p>
-  <h2>Theory</h2><p>Introduces a closed four-term accounting law across setup, transport, local compute, and verification, alongside Theorem 1 &amp; Lemma 1 (<strong>Bounded-Probe Structural Ambiguity</strong>), proving sharp query lower bounds when structural invariants are not committed in hashes.</p>
+  <h2>Theory</h2><p>Introduces a closed four-term accounting law across observation, decision, boundary, and realization, alongside Theorem 1, Lemma 1, &amp; Remark 1 (<strong>Bounded-Probe Structural Ambiguity</strong>, including a randomized Yao-minimax lower bound), proving sharp query lower bounds when structural invariants are not committed in hashes.</p>
   <h2>Empirical suite</h2><p>Eight reproducible experiments (<code>Exp01</code>–<code>Exp08</code>) spanning DNS <code>DNAME</code> redirection, content-addressed Merkle deduplication, stock Git <code>v2.55.0</code> tree-same pruning, IPFS Bitswap/DHT resolution, and AO checkpoint witness replay.</p>
   <h2>Negative result retained</h2><p><code>Exp08</code> (prospective latency-aware routing under noisy probes) fails to beat static baseline selection and is preserved verbatim in both the manuscript and benchmark runner.</p>
 </section>
 <div class="case-links">
-  <a href="https://driftboundlabs.com/papers/Network_Native_Computation.pdf">preprint PDF (14 pp.) ↗</a>
+  <a href="https://driftboundlabs.com/papers/Network_Native_Computation.pdf">preprint PDF (16 pp.) ↗</a>
+  <a href="https://doi.org/10.5281/zenodo.25503228">Zenodo DOI (10.5281/zenodo.25503228) ↗</a>
   <a href="https://github.com/k-luecke/network-native-computation">source &amp; runner ↗</a>
-  <a href="https://github.com/k-luecke/network-native-computation/releases/tag/v1.0.0">release v1.0.0 ↗</a>
+  <a href="https://github.com/k-luecke/network-native-computation/releases/tag/v1.1.0">release v1.1.0 ↗</a>
   <a href="https://driftboundlabs.com/papers.html#network-native-computation">BibTeX &amp; digest ↗</a>
 </div>
   </main>

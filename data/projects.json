@@ -31,8 +31,10 @@
       "kind": "research",
       "repo": "k-luecke/network-native-computation",
       "page": "/projects/network-native-computation.html",
+      "doi": "10.5281/zenodo.25503228",
+      "doi_url": "https://doi.org/10.5281/zenodo.25503228",
       "status": [
-        "v1.0.0 PREPRINT",
+        "v1.1.0 PREPRINT",
         "8 EXPERIMENTS"
       ]
     },
