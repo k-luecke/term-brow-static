@@ -1,17 +1,17 @@
-# Kyle Luecke — Technical Notes & Lab Log (termbrow.org)
+# Kyle Luecke - Technical Notes & Lab Log (termbrow.org)
 
-> Personal engineering notebook and 20-project empirical case-study archive of Kyle W. Luecke (`ORCID: 0009-0008-0202-7852`), rendered inside the fixed `84ch` reading frame of the open-source TermBrow terminal browser (`https://github.com/k-luecke/TermBrow`). Commercial standards, infrastructure diligence, and applied research operate through Driftbound Labs LLC (`https://driftboundlabs.com`) and Paxiom (`https://paxiom.org`).
+> Personal engineering notebook, origin story, exploratory physical-science directions, and 20-project empirical case-study archive of Kyle W. Luecke (`ORCID: 0009-0008-0202-7852`), rendered inside the fixed `84ch` reading frame of the open-source TermBrow terminal browser (`https://github.com/k-luecke/TermBrow`). Institutional corporate operations, capital engagements, and federal contracting live at Driftbound Labs LLC (`https://driftboundlabs.com`) and flagship blind verifiable AI infrastructure lives at Paxiom (`https://paxiom.org`).
 
 ## Key Pages
 - Home & Reading Frame: https://termbrow.org/
-- Technical Notes (5 long-form writeups): https://termbrow.org/notes.html (Atom feed: https://termbrow.org/feed.xml)
-- Projects & Empirical Archive (20 case studies): https://termbrow.org/work.html
-- Method & Falsification Standards: https://termbrow.org/method.html
-- About & Operating Structure: https://termbrow.org/about.html
+- Technical Notes (6 long-form writeups, including exploratory physical-science directions): https://termbrow.org/notes.html (Atom feed: https://termbrow.org/feed.xml)
+- Projects & Empirical Archive (12 detailed case studies): https://termbrow.org/work.html
+- Method (Discovery Heuristics & 11-Stage Protocol): https://termbrow.org/method.html
+- About & Personal Origin Story: https://termbrow.org/about.html
 - CV: https://termbrow.org/cv.html
 
-## Related Organization & Protocol Surfaces
-- Driftbound Labs LLC: https://driftboundlabs.com/ (LLM index: https://driftboundlabs.com/llms.txt)
-- Paxiom (AMD SEV-SNP Clearing, Monad-1 & Ed25519 Receipts): https://paxiom.org/ (LLM index: https://paxiom.org/llms.txt)
+## Related Corporate & Product Surfaces
+- Driftbound Labs LLC (Corporate & Capital Engagement HQ, UEI G35GGLFY1AH7): https://driftboundlabs.com/ (LLM index: https://driftboundlabs.com/llms.txt)
+- Paxiom (Blind Split Inference, Black-Box Weight-Lock, SEV-SNP Guard & MIT Receipts): https://paxiom.org/ (LLM index: https://paxiom.org/llms.txt)
 - TermBrow CLI (Python / Textual): https://github.com/k-luecke/TermBrow
 - GitHub: https://github.com/k-luecke

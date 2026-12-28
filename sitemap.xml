@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://termbrow.org/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://termbrow.org/notes.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://termbrow.org/notes/physical-limits-and-applied-research-directions.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://termbrow.org/notes/non-repudiation-escrow-and-bogus-delivery-in-x402.html</loc>
@@ -34,11 +38,11 @@
   </url>
   <url>
     <loc>https://termbrow.org/method.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://termbrow.org/about.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://termbrow.org/cv.html</loc>
@@ -66,7 +70,7 @@
   </url>
   <url>
     <loc>https://termbrow.org/projects/paxiom.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://termbrow.org/projects/rc4-causal-cones.html</loc>

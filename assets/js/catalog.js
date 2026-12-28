@@ -1,9 +1,28 @@
 window.TERMBROW_CATALOG = [
   {
+    "url": "/notes/physical-limits-and-applied-research-directions.html",
+    "title": "Anchoring Open Problems to Fundamental Limits: Discovery Heuristics and Five Exploratory Physical-Science Directions",
+    "kind": "note",
+    "meta": "Method · Exploratory Lab",
+    "keywords": [
+      "methodology",
+      "swanson",
+      "zwicky",
+      "strong-inference",
+      "physical-limits",
+      "timing",
+      "navigation",
+      "edge-trust",
+      "sensing",
+      "provenance"
+    ],
+    "summary": "Pairing literature-based discovery, morphological analysis, and strong inference with fundamental physical limits across five exploratory lab directions in timing, navigation, edge trust, passive sensing, and post-compromise provenance."
+  },
+  {
     "url": "/notes/non-repudiation-escrow-and-bogus-delivery-in-x402.html",
     "title": "Why Signed Receipts Do Not Prevent Bogus Delivery in x402: Non-Repudiation Boundaries, AuthCaptureEscrow, and Buyer Policy Firewalls",
     "kind": "note",
-    "meta": "Escrow \u00b7 x402 Policy",
+    "meta": "Escrow · x402 Policy",
     "keywords": [
       "x402",
       "escrow",
@@ -20,7 +39,7 @@ window.TERMBROW_CATALOG = [
     "url": "/notes/canonical-json-and-trust-state-precedence.html",
     "title": "Deterministic JSON Canonicalization and Fifteen-State Verification Precedence in paxiom.receipt.v0",
     "kind": "note",
-    "meta": "RFC 8785 \u00b7 Ed25519",
+    "meta": "RFC 8785 · Ed25519",
     "keywords": [
       "cryptography",
       "ed25519",
@@ -36,7 +55,7 @@ window.TERMBROW_CATALOG = [
     "url": "/notes/subspace-coherence-and-source-phase-wander.html",
     "title": "Two-Axis Canonical Coherence and the Source-Phase Stationarity Gap Across a 3,002 km Magnetometer Baseline",
     "kind": "note",
-    "meta": "GWOSC O3 \u00b7 CRLB",
+    "meta": "GWOSC O3 · CRLB",
     "keywords": [
       "geophysics",
       "schumann",
@@ -46,7 +65,7 @@ window.TERMBROW_CATALOG = [
       "spectral",
       "crlb"
     ],
-    "summary": "Deriving GL(2,C)-invariant whitened cross-spectral eigenvalues over horizontal vault magnetometers, translating null-subtracted coherence into a 76.6 \u00b5s Carter Cram\u00e9r\u2013Rao bound, and diagnosing why diurnal thunderstorm migration broke inter-window GCC-SCOT stationarity (Gate D2b)."
+    "summary": "Deriving GL(2,C)-invariant whitened cross-spectral eigenvalues over horizontal vault magnetometers, translating null-subtracted coherence into a 76.6 µs Carter Cramér–Rao bound, and diagnosing why diurnal thunderstorm migration broke inter-window GCC-SCOT stationarity (Gate D2b)."
   },
   {
     "url": "/notes/sovereign-telemetry-and-kaplan-meier-energization.html",
@@ -63,13 +82,13 @@ window.TERMBROW_CATALOG = [
       "brier",
       "telemetry"
     ],
-    "summary": "Eliminating lookahead and survivorship bias in hyperscale power/civil auditing (211-day median physical divergence lead, 112.0-week Kaplan\u2013Meier energization median), paired with CSV export-first One-Call locate filtering and conjunctive contractor scoring."
+    "summary": "Eliminating lookahead and survivorship bias in hyperscale power/civil auditing (211-day median physical divergence lead, 112.0-week Kaplan–Meier energization median), paired with CSV export-first One-Call locate filtering and conjunctive contractor scoring."
   },
   {
     "url": "/notes/fixed-frame-terminal-reading-and-tls-escalation.html",
     "title": "Fixed-Frame Terminal Reading: TLS Handshake Escalation, Boilerplate Stripping, and Bounded Discovery in TermBrow",
     "kind": "note",
-    "meta": "Python \u00b7 curl_cffi",
+    "meta": "Python · curl_cffi",
     "keywords": [
       "browser",
       "tls",
@@ -84,9 +103,9 @@ window.TERMBROW_CATALOG = [
   },
   {
     "url": "/projects/paxiom.html",
-    "title": "Paxiom Receipts (paxiom.receipt.v0)",
+    "title": "Paxiom (Blind Split Inference & Receipts)",
     "kind": "system",
-    "meta": "v0.7.3 Open Standard",
+    "meta": "v0.9.9 · Patent Pending",
     "keywords": [
       "cryptography",
       "ed25519",
@@ -94,7 +113,7 @@ window.TERMBROW_CATALOG = [
       "receipts",
       "protocol"
     ],
-    "summary": "Open Ed25519 delivery-receipt standard (paxiom.receipt.v0), offline AMD SEV-SNP enclave verifier (@paxiom/x402-guard), SDKs, MCP server, and OpenAI-compatible verified compute."
+    "summary": "Zero-vocabulary split-trunk blind inference (0 leaked bytes, 102.5 tok/s at 32B), black-box Weight-Lock, 100% GPU SDC detection, AMD SEV-SNP tool confinement, and open MIT Ed25519 delivery receipts."
   },
   {
     "url": "/projects/time-integrity.html",
@@ -108,7 +127,7 @@ window.TERMBROW_CATALOG = [
       "metrology",
       "crlb"
     ],
-    "summary": "Preregistered 6-hour H1\u2013L1 vault magnetometer study (P1 z=24.54; D2b lag stability failed)."
+    "summary": "Preregistered 6-hour H1–L1 vault magnetometer study (P1 z=24.54; D2b lag stability failed)."
   },
   {
     "url": "/projects/network-native-computation.html",
@@ -148,7 +167,7 @@ window.TERMBROW_CATALOG = [
       "gpu",
       "secp256k1"
     ],
-    "summary": "OpenCL Pollard Kangaroo benchmark on Puzzles #40\u2013#44 paired with 16 falsified ECDLP representation tournaments."
+    "summary": "OpenCL Pollard Kangaroo benchmark on Puzzles #40–#44 paired with 16 falsified ECDLP representation tournaments."
   },
   {
     "url": "/projects/rc4-causal-cones.html",

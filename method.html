@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Method (11-Stage Protocol) — TermBrow</title>
-<meta name="description" content="A reproducible eleven-stage research protocol for moving from uncertain question to bounded claim.">
+<title>Method (11-Stage Protocol &amp; Discovery Heuristics) - TermBrow</title>
+<meta name="description" content="Literature-based discovery, morphological analysis, strong inference anchored to fundamental limits, and a reproducible eleven-stage research protocol.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Method (11-Stage Protocol) — TermBrow">
-<meta property="og:description" content="A reproducible eleven-stage research protocol for moving from uncertain question to bounded claim.">
+<meta property="og:title" content="Method (11-Stage Protocol &amp; Discovery Heuristics) - TermBrow">
+<meta property="og:description" content="Literature-based discovery, morphological analysis, strong inference anchored to fundamental limits, and a reproducible eleven-stage research protocol.">
 <meta property="og:url" content="https://termbrow.org/method.html">
 <meta property="og:site_name" content="Kyle Luecke (TermBrow)">
 <meta property="og:image" content="https://termbrow.org/og-card.png">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://termbrow.org/og-card.png">
 <link rel="canonical" href="https://termbrow.org/method.html">
-<link rel="alternate" type="application/atom+xml" title="Kyle Luecke — Technical Notes" href="https://termbrow.org/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Kyle Luecke - Technical Notes" href="https://termbrow.org/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <script src="/assets/js/theme-init.js"></script>
@@ -65,13 +65,24 @@
 <section class="hero compact">
   <p class="eyebrow">method / working protocol</p>
   <h1>Make the claim smaller than the evidence, not larger.</h1>
-  <p class="lede">A cross-domain research process built around preregistration, provenance, falsification, negative results, and reproducibility.</p>
-  <p class="note">This page is the presentation layer. The canonical protocol lives in the <a href="projects/research-method.html">research-method</a> case study and <a href="https://github.com/k-luecke/research-method">GitHub repository</a>, with templates, schemas, verification tooling, and worked examples.</p>
+  <p class="lede">A cross-domain research process combining literature-based discovery, morphological analysis, strong inference anchored to a fundamental limit, and an eleven-stage preregistered verification protocol.</p>
+  <p class="note">This page consolidates the framing methodology previously hosted on <code>driftboundlabs.com/methodology.html</code> with the canonical executable protocol in <a href="projects/research-method.html">research-method</a> and <a href="https://github.com/k-luecke/research-method">GitHub</a>. See also <a href="/notes/physical-limits-and-applied-research-directions.html">Note 06: Exploratory Physical-Science Directions</a>.</p>
 </section>
+
+<section class="section">
+  <div class="section-head"><h2>Discovery &amp; Problem Framing</h2><span>three established practices + one hard floor</span></div>
+  <div class="intro">
+    <p><strong>Literature-based discovery (after Swanson)</strong> finds connections between fields, or between specialties within one field, that do not cite each other. That is where an unexamined pairing comes from.</p>
+    <p><strong>Morphological analysis (after Zwicky and Ritchey)</strong> maps which combinations of known primitives have never been tried together, turning a loose cross-field pairing into a structured, checkable candidate.</p>
+    <p><strong>Strong inference (after Platt)</strong> admits only questions that a decisive test can settle, filtering out ideas that are merely clever.</p>
+    <p><strong>The fundamental-limit anchor:</strong> No candidate is pursued until it is anchored to a hard floor traced to a theorem, conservation law, or measurement bound, separating design choices from true physical limits.</p>
+  </div>
+</section>
+
 <section class="section protocol">
   <div class="protocol-step"><b>01</b><div><h3>Question</h3><p>Turn the motivating idea into an observable distinction. State what would count as an answer.</p></div></div>
   <div class="protocol-step"><b>02</b><div><h3>Prior art</h3><p>Look for existing methods, confounds, equivalent formulations, and reasons the question may already be answered.</p></div></div>
-  <div class="protocol-step"><b>03</b><div><h3>Claim boundary</h3><p>Write down the strongest claim the proposed evidence could support — and the broader claims it could not.</p></div></div>
+  <div class="protocol-step"><b>03</b><div><h3>Claim boundary</h3><p>Write down the strongest claim the proposed evidence could support, and the broader claims it could not.</p></div></div>
   <div class="protocol-step"><b>04</b><div><h3>Hypotheses</h3><p>Define predictions and failure conditions before the result is known.</p></div></div>
   <div class="protocol-step"><b>05</b><div><h3>Preregistration / freeze</h3><p>Freeze sample selection, statistics, nulls, thresholds, exclusions, and stopping conditions when post-hoc freedom matters.</p></div></div>
   <div class="protocol-step"><b>06</b><div><h3>Acquisition</h3><p>Record where the bytes came from, when they were retrieved, and what transformations occur before analysis.</p></div></div>
@@ -97,7 +108,7 @@
   <table class="claim-table">
     <thead><tr><th>Object</th><th>Claim state</th><th>Why it matters</th></tr></thead>
     <tbody>
-      <tr><td><a href="projects/time-integrity.html">Time Integrity P1 / D2b</a></td><td><span class="status verified">VERIFIED</span> <span class="status failed">D2b FAILED</span></td><td>Canonical coherence passes (z≈24.54), while between-window lag scatter misses the frozen threshold by 6.2× and stays visible.</td></tr>
+      <tr><td><a href="projects/time-integrity.html">Time Integrity P1 / D2b</a></td><td><span class="status verified">VERIFIED</span> <span class="status failed">D2b FAILED</span></td><td>Canonical coherence passes (z=24.54), while between-window lag scatter misses the frozen threshold by 6.2x and stays visible.</td></tr>
       <tr><td><a href="projects/paxiom.html">Paxiom offline settlement</a></td><td><span class="status supported">CLAIMED_NOT_CHECKED</span></td><td>Offline Ed25519 signature checks refuse to promote unverified transaction hashes to settled status without live log verification.</td></tr>
       <tr><td><a href="projects/fincen-boi.html">FinCEN ownership edges</a></td><td><span class="status recorded">SOURCE-DEPENDENT</span></td><td>Edges remain traceable to separately public evidence rather than being promoted to confidential BOI facts.</td></tr>
     </tbody>

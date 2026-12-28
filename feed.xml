@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>TermBrow Technical Notes — Kyle W. Luecke</title>
-  <subtitle>Technical articles on cryptographic receipts, capability operating systems, geophysical signal metrology, and physical-layer infrastructure telemetry.</subtitle>
+  <title>TermBrow Technical Notes - Kyle W. Luecke</title>
+  <subtitle>Technical articles and exploratory research notebooks on cryptographic receipts, blind split inference, capability operating systems, geophysical signal metrology, and physical-layer infrastructure telemetry.</subtitle>
   <link href="https://termbrow.org/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://termbrow.org/notes.html" rel="alternate" type="text/html"/>
   <id>https://termbrow.org/feed.xml</id>
-  <updated>2026-11-17T12:00:00Z</updated>
+  <updated>2026-12-28T17:30:00Z</updated>
   <author>
     <name>Kyle W. Luecke</name>
     <uri>https://termbrow.org/</uri>
   </author>
+  <entry>
+    <title>Anchoring Open Problems to Fundamental Limits: Discovery Heuristics and Five Exploratory Physical-Science Directions</title>
+    <link href="https://termbrow.org/notes/physical-limits-and-applied-research-directions.html" rel="alternate" type="text/html"/>
+    <id>https://termbrow.org/notes/physical-limits-and-applied-research-directions.html</id>
+    <updated>2026-12-28T17:30:00Z</updated>
+    <author><name>Kyle W. Luecke</name></author>
+    <summary type="text">Pairing literature-based discovery, morphological analysis, and strong inference with fundamental physical limits across five exploratory lab directions in assured timing, magnetic navigation, disconnected edge trust, passive sensing, and post-compromise data provenance.</summary>
+  </entry>
   <entry>
     <title>Why Signed Receipts Do Not Prevent Bogus Delivery in x402: Non-Repudiation Boundaries, AuthCaptureEscrow, and Buyer Policy Firewalls</title>
     <link href="https://termbrow.org/notes/non-repudiation-escrow-and-bogus-delivery-in-x402.html" rel="alternate" type="text/html"/>
@@ -32,7 +40,7 @@
     <id>https://termbrow.org/notes/subspace-coherence-and-source-phase-wander.html</id>
     <updated>2026-11-12T12:00:00Z</updated>
     <author><name>Kyle W. Luecke</name></author>
-    <summary type="text">Deriving GL(2,C)-invariant whitened cross-spectral eigenvalues over horizontal vault magnetometers, translating null-subtracted coherence into a 76.6 µs Carter Cramér–Rao bound, and diagnosing why diurnal thunderstorm migration broke inter-window GCC-SCOT stationarity (Gate D2b).</summary>
+    <summary type="text">Deriving GL(2,C)-invariant whitened cross-spectral eigenvalues over horizontal vault magnetometers, translating null-subtracted coherence into a 76.6 µs Carter Cramér-Rao bound, and diagnosing why diurnal thunderstorm migration broke inter-window GCC-SCOT stationarity (Gate D2b).</summary>
   </entry>
   <entry>
     <title>Point-in-Time Sovereign Telemetry, Right-Censored Energization Survival, and Export-First 811 Triage</title>
@@ -40,7 +48,7 @@
     <id>https://termbrow.org/notes/sovereign-telemetry-and-kaplan-meier-energization.html</id>
     <updated>2026-11-03T12:00:00Z</updated>
     <author><name>Kyle W. Luecke</name></author>
-    <summary type="text">Eliminating lookahead and survivorship bias in hyperscale power/civil auditing (211-day median physical divergence lead, 112.0-week Kaplan–Meier energization median), paired with CSV export-first One-Call locate filtering and conjunctive contractor scoring.</summary>
+    <summary type="text">Eliminating lookahead and survivorship bias in hyperscale power/civil auditing (211-day median physical divergence lead, 112.0-week Kaplan-Meier energization median), paired with CSV export-first One-Call locate filtering and conjunctive contractor scoring.</summary>
   </entry>
   <entry>
     <title>Fixed-Frame Terminal Reading: TLS Handshake Escalation, Boilerplate Stripping, and Bounded Discovery in TermBrow</title>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Physical Limits &amp; Exploratory Research Directions - TermBrow Technical Notes</title>
+<meta name="description" content="Literature-based discovery, morphological analysis, strong inference, fundamental physical limits, and five exploratory engineering directions in timing, navigation, edge trust, sensing, and provenance.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Physical Limits &amp; Exploratory Research Directions - TermBrow Technical Notes">
+<meta property="og:description" content="Literature-based discovery, morphological analysis, strong inference, fundamental physical limits, and five exploratory engineering directions in timing, navigation, edge trust, sensing, and provenance.">
+<meta property="og:url" content="https://termbrow.org/notes/physical-limits-and-applied-research-directions.html">
+<meta property="og:site_name" content="Kyle Luecke (TermBrow)">
+<meta property="og:image" content="https://termbrow.org/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://termbrow.org/og-card.png">
+<link rel="canonical" href="https://termbrow.org/notes/physical-limits-and-applied-research-directions.html">
+<link rel="alternate" type="application/atom+xml" title="Kyle Luecke - Technical Notes" href="https://termbrow.org/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/catalog.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="tb-header">
+  <div class="tb-header-inner">
+    <a class="tb-brand" href="/index.html"><svg class="tb-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="8" fill="#141817" stroke="#5f8f83" stroke-width="3.5"/><path d="M18 23L29 32L18 41" stroke="#82b5a7" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/><line x1="33" y1="41" x2="46" y2="41" stroke="#e9ede9" stroke-width="4.5" stroke-linecap="square"/></svg>Kyle Luecke</a>
+    <nav class="tb-topnav" aria-label="Primary">
+      <a class="active" href="/notes.html">Notes</a>
+      <a href="/work.html">Projects</a>
+      <a href="/method.html">Method</a>
+      <a href="/about.html">About</a>
+      <a href="/cv.html">CV</a>
+      <button class="plain-btn theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Switch paper / dark theme">dark/light</button>
+    </nav>
+  </div>
+</header>
+
+<div class="search-row">
+  <form id="tb-addr-form" class="tb-search-form" role="search">
+    <input id="addrbar" type="text" spellcheck="false" autocomplete="off"
+      aria-label="Filter notes and projects or run a TermBrow command"
+      placeholder="Filter notes &amp; projects (press /) or type :keywords :library :install :help">
+  </form>
+  <div class="cmd-hints" aria-label="Quick TermBrow commands">
+    <button type="button" class="cmd-hint-btn" data-cmd=":keywords">:keywords</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":library">:library</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":explore">:explore</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":install">:install</button>
+    <button type="button" class="cmd-hint-btn" data-cmd=":help">:help</button>
+  </div>
+</div>
+
+<section id="tb-inspector" class="tb-inspector" hidden aria-live="polite"></section>
+
+<div class="tb-reader">
+  <main id="main" class="tb-article">
+<article class="note-doc">
+  <header class="note-hero">
+    <p class="eyebrow">technical note 06 · exploratory research notebook (migrated from driftboundlabs.com)</p>
+    <h1>Anchoring Open Problems to Fundamental Limits: Discovery Heuristics and Five Exploratory Physical-Science Directions</h1>
+    <p class="lede">How I pair literature-based discovery, morphological analysis, and strong inference with a hard physical-limit anchor, plus five open research notebooks in assured timing, magnetic navigation, disconnected edge trust, passive sensing, and post-compromise data provenance.</p>
+    <div class="note-meta-bar">
+      <span>Kyle W. Luecke</span>
+      <span>2026-12-28</span>
+      <span>7 min read</span>
+      <span>Method Repo: <a href="https://github.com/k-luecke/research-method">k-luecke/research-method ↗</a></span>
+    </div>
+  </header>
+
+  <div class="callout">
+    <p style="margin:0;"><strong>Archival note:</strong> These exploratory research notes and framing essays previously lived on <code>driftboundlabs.com/research.html</code> and <code>driftboundlabs.com/methodology.html</code>. They now live here on <code>termbrow.org</code> alongside my personal lab logs, while <a href="https://driftboundlabs.com">driftboundlabs.com</a> focuses on corporate platforms, IP, and institutional capital or contracting engagements.</p>
+  </div>
+
+  <h2>1. Finding and Framing a Problem</h2>
+  <p>My exploratory reading pipeline looks across fields, and across specialties within a single field, for gaps where two communities do not cite each other. Often a result already established on one side answers an open question on the other, with the missing piece unrecognized as the answer. Each candidate is carried the same way: from the gap to a probable mechanism, to a preregistered experimental test, to a result where failed gates stay visible.</p>
+  <p>The framing merges three established practices and adds one requirement of its own:</p>
+  <ul>
+    <li><strong>Literature-based discovery (after Swanson):</strong> Finds connections between fields, or between specialties within one field, that do not read each other. This is where an unexplored pairing comes from.</li>
+    <li><strong>Morphological analysis (after Zwicky and Ritchey):</strong> Maps which combinations of known primitives have never been tried together, turning a loose intuition into a structured, checkable candidate.</li>
+    <li><strong>Strong inference (after Platt):</strong> Admits only questions a decisive test can settle, filtering out ideas that are merely clever.</li>
+    <li><strong>The fundamental-limit anchor:</strong> No candidate is pursued until its governing constraint is separated into what is merely a design choice versus what is a hard floor traced to a theorem, conservation law, or measurement bound.</li>
+  </ul>
+  <p>The executable eleven-stage protocol, preregistration templates, and hash-verification CLI are maintained in <a href="/method.html">Method (11-Stage Protocol)</a> and <a href="https://github.com/k-luecke/research-method"><code>k-luecke/research-method</code></a>.</p>
+
+  <h2>2. Five Exploratory Physical-Science Directions</h2>
+  <p>Outside active commercial work on blind verifiable AI infrastructure (<a href="https://paxiom.org">Paxiom</a>), five open questions in resilient timing, navigation, sensing, and trust recur across my lab notebooks. Each is stated plainly with the constraint that keeps it open.</p>
+
+  <h3>01. Assured Time Integrity</h3>
+  <p>Whether a distributed set of clocks can hold verifiable time through combined denial and deception: detecting a manipulated synchronization signal, not only surviving a missing one. Most existing work addresses holdover when a reference is jammed or denied; that handles denial but not deception, since a clock that holds perfectly can still accept a manipulated re-synchronization signal.</p>
+  <p><strong>Constraint:</strong> With round-trip timing alone, an asymmetric path delay and a clock offset are indistinguishable. Detecting subtle manipulation requires an independent exterior reference that does not travel through the same channel. See the preregistered LIGO O3 Schumann study in <a href="/projects/time-integrity.html">Time Integrity</a> (P1 coherence verified at <code>z = 24.54</code>; D2b inter-window lag stability failed by <code>6.2x</code>).</p>
+
+  <h3>02. Navigation Integrity</h3>
+  <p>Whether a magnetic-anomaly navigation system can detect, in real time, when its reference field is being corrupted by space weather or diurnal variation.</p>
+  <p><strong>Constraint:</strong> The stable crustal field and the transient ionospheric corruption reach the same sensor and cannot be separated at a single node without an independent temporal reference.</p>
+
+  <h3>03. Disconnected Edge Trust</h3>
+  <p>Whether a disconnected device can continuously authenticate both itself and its operator with no network callback, and degrade predictably rather than catastrophically if physically captured.</p>
+  <p><strong>Constraint:</strong> How much compromising one factor reveals about the other, once the two are combined, remains unresolved in the underlying theory; this line is held pending stronger bounds.</p>
+
+  <h3>04. Passive Distributed Sensing</h3>
+  <p>Whether a low-cost mesh of passive sensors can detect and locate an object from its magnetic signature and distinguish it from natural geophysical noise at useful range.</p>
+  <p><strong>Constraint:</strong> A dipole magnetic signature falls off steeply with distance (a hard physical limit no downstream signal processing removes), setting a strict floor on mesh density for any target range.</p>
+
+  <h3>05. Post-Compromise Data Provenance</h3>
+  <p>Whether a recorded observation's time and place of origin can remain verifiable after the fact even if the device that made it is later fully compromised.</p>
+  <p><strong>Constraint:</strong> A device holding all of its own keys can forge its own clock. A timestamp that survives later compromise requires an external unpredictable witness that the device could not have manufactured in advance.</p>
+
+  <h2>3. Paused &amp; Exploratory Side Notebooks</h2>
+  <p><strong>Biometric hashing:</strong> An earlier notebook on biometric-to-key constructions aimed at retaining more usable entropy while improving noise tolerance in fuzzy authentication; paused while active engineering focuses on blind split inference and verifiable compute at <a href="https://paxiom.org">Paxiom</a>.</p>
+  <p>Where these exploratory notes touch active or contested fields, the stated constraint reflects current understanding and will be revised as better measurements arrive.</p>
+</article>
+  </main>
+</div>
+
+<footer class="tb-footer">
+  <div class="tb-footer-inner">
+    <div>
+      <a href="https://driftboundlabs.com">Driftbound Labs LLC</a> &middot;
+      <a href="https://paxiom.org">Paxiom</a> &middot;
+      <a href="https://github.com/k-luecke">GitHub</a> &middot;
+      <a href="https://orcid.org/0009-0008-0202-7852">ORCID</a>
+    </div>
+    <div class="tb-shortcuts">
+      <button type="button" data-cmd=":library">saved</button>
+      <button type="button" data-cmd=":keywords">topic weights</button>
+      <button type="button" data-cmd=":install">termbrow cli</button>
+      <button type="button" data-cmd=":help">:help</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
