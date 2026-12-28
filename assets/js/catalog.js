@@ -105,7 +105,7 @@ window.TERMBROW_CATALOG = [
     "url": "/projects/paxiom.html",
     "title": "Paxiom (Blind Split Inference & Receipts)",
     "kind": "system",
-    "meta": "v0.9.9 · Patent Pending",
+    "meta": "v0.9.9 · Blind Split & Receipts",
     "keywords": [
       "cryptography",
       "ed25519",

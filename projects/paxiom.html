@@ -66,8 +66,8 @@
 <section class="case-hero">
   <p class="eyebrow">systems / blind verifiable ai infrastructure &amp; open standard</p>
   <h1>Paxiom</h1>
-  <p class="lede">Zero-vocabulary split-trunk blind inference (0 leaked cleartext bytes, 102.5 tok/s at 32B), black-box Weight-Lock, 100% GPU SDC detection, AMD SEV-SNP tool confinement, and open MIT Ed25519 delivery receipts operated by Driftbound Labs LLC (U.S. Patent Pending <code>64/228,478</code> &amp; <code>64/229,802</code>).</p>
-  <div class="status-row"><span class="status verified">v0.9.9 · PATENT PENDING</span><span class="status verified">TRL 4 · 5 GPU SCALES (A100)</span><span class="status supported">833 WYCHEPROOF · SEV-SNP</span></div>
+  <p class="lede">Zero-vocabulary split-trunk blind inference (0 leaked cleartext bytes, 102.5 tok/s at 32B), black-box Weight-Lock, 100% GPU SDC detection, AMD SEV-SNP tool confinement, and open MIT Ed25519 delivery receipts operated by Driftbound Labs LLC.</p>
+  <div class="status-row"><span class="status verified">v0.9.9 · BLIND SPLIT &amp; RECEIPTS</span><span class="status verified">TRL 4 · 5 GPU SCALES (A100)</span><span class="status supported">833 WYCHEPROOF · SEV-SNP</span></div>
 </section>
 <section class="case-grid">
   <h2>Blind split inference &amp; black-box Weight-Lock</h2><p>Paxiom splits frontier models so 80% to 92.2% of middle layers execute on external commercial, open-weight, or sovereign GPUs with zero tokenizer or vocabulary loaded while the local enclave holds entity aliasing, contrastive subspace scrubbing (collapsing SipIt, Cosine NN, and Ridge inversion to 12.5% random chance; 0 leaked bytes across 13.09 MB audited), early/terminal layers, and the unembedding head. Verified live on NVIDIA A100-80GB across Qwen2.5-7B (133.3 tok/s), 14B (132.1 tok/s), 32B (102.5 tok/s), and Qwen3-30B-A3B 128-expert MoE (73.1 tok/s at 8 KB/tok over 25 ms WAN). Black-box finite-difference Jacobian probes detect stealth 5% LoRA tampering (-104%/+36.5% where cosine remains 0.99988) and degraded INT4 (21.06% spread) without reading closed weights, while held-out Mahalanobis gating catches 100% of IEEE-754 exponent and warp bit-flips (0.0% FP).</p>
